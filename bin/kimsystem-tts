@@ -15,8 +15,8 @@ while [ $# -gt 0 ]; do
         -s|--stop) ACTION="stop"; shift ;;
         --status) ACTION="status"; shift ;;
         -h|--help)
-            echo "Usage: archdroid-tts [-p pitch] [-r rate] [-l lang] [-q flush|add] [-s|--stop] <text>"
-            echo "       echo 'Hello world' | archdroid-tts"
+            echo "Usage: kimsystem-tts [-p pitch] [-r rate] [-l lang] [-q flush|add] [-s|--stop] <text>"
+            echo "       echo 'Hello world' | kimsystem-tts"
             exit 0
             ;;
         *)

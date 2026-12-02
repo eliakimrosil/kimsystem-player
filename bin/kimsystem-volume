@@ -16,7 +16,7 @@ while [ $# -gt 0 ]; do
         music|media|notification|notify|alarm|ring|ringer|voice|call)
             STREAM="$1"; shift ;;
         -h|--help)
-            echo "Usage: archdroid-volume [stream] [0-100] [--ui]"
+            echo "Usage: kimsystem-volume [stream] [0-100] [--ui]"
             echo "Streams: music (default), notification, alarm, ring"
             exit 0
             ;;

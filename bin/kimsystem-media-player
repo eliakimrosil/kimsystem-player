@@ -17,7 +17,7 @@ case "$1" in
         shift
         ;;
     -h|--help|help)
-        echo "Usage: archdroid-media-player <command> [options]"
+        echo "Usage: kimsystem-media-player <command> [options]"
         echo "Commands:"
         echo "  play <file_or_url> [-v 0-100] [-l|--loop]   Play audio file or stream"
         echo "  pause                                       Pause playback"

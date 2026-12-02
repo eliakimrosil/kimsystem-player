@@ -1,6 +1,6 @@
 #!/bin/bash
 # ==============================================================================
-# ArchDroid Player & Audio Subsystem Uninstaller
+# KimSystem Player & Audio Subsystem Uninstaller
 # ==============================================================================
 
 set -e
@@ -10,14 +10,14 @@ GREEN='\033[0;32m'
 BOLD='\033[1m'
 NC='\033[0m'
 
-echo -e "${RED}${BOLD}Uninstalling ArchDroid Player & Audio Subsystem...${NC}"
+echo -e "${RED}${BOLD}Uninstalling KimSystem Player & Audio Subsystem...${NC}"
 
 # Stop any active media playback
-if command -v archdroid-media-player >/dev/null 2>&1; then
-    archdroid-media-player stop >/dev/null 2>&1 || true
+if command -v kimsystem-media-player >/dev/null 2>&1; then
+    kimsystem-media-player stop >/dev/null 2>&1 || true
 fi
 
-TOOLS=("play-yt" "archdroid-media-player" "archdroid-audio" "archdroid-volume" "archdroid-tts")
+TOOLS=("play-yt" "kimsystem-media-player" "kimsystem-audio" "kimsystem-volume" "kimsystem-tts")
 for tool in "${TOOLS[@]}"; do
     rm -f "/usr/local/bin/$tool" "/usr/bin/$tool"
     echo -e "  ${GREEN}✓${NC} Removed $tool"

@@ -10,25 +10,25 @@ fi
 
 case "$1" in
     stop|--stop)
-        pkill -f "ffmpeg.*pulse.*archdroid_sink" 2>/dev/null || true
-        archdroid-media-player stop
+        pkill -f "ffmpeg.*pulse.*kimsystem_sink" 2>/dev/null || true
+        kimsystem-media-player stop
         exit 0
         ;;
     pause|--pause)
-        archdroid-media-player pause
+        kimsystem-media-player pause
         exit 0
         ;;
     resume|--resume)
-        archdroid-media-player resume
+        kimsystem-media-player resume
         exit 0
         ;;
     status|--status)
-        archdroid-media-player status
+        kimsystem-media-player status
         exit 0
         ;;
     --vis|-v)
         shift
-        exec archdroid-visualizer --yt "$*"
+        exec kimsystem-visualizer --yt "$*"
         ;;
     --pulse|-p)
         shift
@@ -63,17 +63,17 @@ if [ -z "$STREAM_URL" ]; then
 fi
 
 echo "▶ Playing: ${TITLE:-$QUERY}"
-if command -v archdroid-toast >/dev/null 2>&1; then
-    archdroid-toast "▶ ${TITLE:-$QUERY}"
+if command -v kimsystem-toast >/dev/null 2>&1; then
+    kimsystem-toast "▶ ${TITLE:-$QUERY}"
 fi
-if command -v archdroid-notification >/dev/null 2>&1; then
-    archdroid-notification -t "YouTube Music" -c "${TITLE:-$QUERY}" -p default
+if command -v kimsystem-notification >/dev/null 2>&1; then
+    kimsystem-notification -t "YouTube Music" -c "${TITLE:-$QUERY}" -p default
 fi
 
 if [ "$USE_PULSE" = "true" ]; then
-    echo "Streaming to PulseAudio sink (archdroid_sink)..."
-    echo "Run 'archdroid-visualizer --pulse' or 'cava' in another terminal to visualize!"
-    exec ffmpeg -loglevel error -re -i "$STREAM_URL" -f pulse "archdroid_sink"
+    echo "Streaming to PulseAudio sink (kimsystem_sink)..."
+    echo "Run 'kimsystem-visualizer --pulse' or 'cava' in another terminal to visualize!"
+    exec ffmpeg -loglevel error -re -i "$STREAM_URL" -f pulse "kimsystem_sink"
 else
-    archdroid-media-player play "$STREAM_URL"
+    kimsystem-media-player play "$STREAM_URL"
 fi

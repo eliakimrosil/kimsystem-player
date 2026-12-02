@@ -4,7 +4,7 @@ shift 2>/dev/null || true
 
 case "$CMD" in
     status)
-        echo "=== ArchDroid 2-Tier Audio Subsystem ==="
+        echo "=== KimSystem 2-Tier Audio Subsystem ==="
         echo -n "Tier 1 (HTTP Media/TTS/Volume Bridge :48292): "
         STATUS=$(curl -s --connect-timeout 2 "http://127.0.0.1:48292/api/status" 2>/dev/null)
         if echo "$STATUS" | grep -q '"status":"online"'; then
@@ -29,7 +29,7 @@ case "$CMD" in
         ;;
 
     test)
-        echo "Playing synthesized stereo harmonic chime via ArchDroid PCM AudioTrack (127.0.0.1:48293)..."
+        echo "Playing synthesized stereo harmonic chime via KimSystem PCM AudioTrack (127.0.0.1:48293)..."
         if command -v python3 >/dev/null 2>&1; then
             python3 -c '
 import math, struct, socket
@@ -44,19 +44,19 @@ for i in range(n):
     r = env * 0.35 * (math.sin(2*math.pi*659.25*t) + 0.6*math.sin(2*math.pi*783.99*t) + 0.4*math.sin(2*math.pi*1046.5*t))
     struct.pack_into("<hh", buf, i*4, int(max(-1,min(1,l))*32767), int(max(-1,min(1,r))*32767))
 s = socket.create_connection(("127.0.0.1", 48293), timeout=3)
-s.sendall(b"ARCHDROID_PCM rate=48000 channels=2\n")
+s.sendall(b"KIMSYSTEM_PCM rate=48000 channels=2\n")
 s.sendall(buf)
 s.close()
 ' && echo "✓ PCM AudioTrack playback complete!"
         else
-            archdroid-tts "ArchDroid audio subsystem is online and ready."
+            kimsystem-tts "KimSystem audio subsystem is online and ready."
         fi
         ;;
 
     play-pcm)
         FILE="$1"
         exec 3>/dev/tcp/127.0.0.1/48293 || { echo "Error: Cannot connect to PCM sink 127.0.0.1:48293"; exit 1; }
-        printf "ARCHDROID_PCM rate=48000 channels=2\n" >&3
+        printf "KIMSYSTEM_PCM rate=48000 channels=2\n" >&3
         if [ -n "$FILE" ] && [ -f "$FILE" ]; then
             cat "$FILE" >&3
         else
@@ -68,14 +68,14 @@ s.close()
     play)
         FILE="$1"
         if [ -z "$FILE" ]; then
-            echo "Usage: archdroid-audio play <file_or_url>"
+            echo "Usage: kimsystem-audio play <file_or_url>"
             exit 1
         fi
         if command -v ffmpeg >/dev/null 2>&1 && [ -f "$FILE" ]; then
             echo "Streaming '$FILE' via real-time PCM AudioTrack (127.0.0.1:48293)..."
-            (printf "ARCHDROID_PCM rate=48000 channels=2\n"; ffmpeg -loglevel error -re -i "$FILE" -f s16le -ar 48000 -ac 2 -) > /dev/tcp/127.0.0.1/48293
+            (printf "KIMSYSTEM_PCM rate=48000 channels=2\n"; ffmpeg -loglevel error -re -i "$FILE" -f s16le -ar 48000 -ac 2 -) > /dev/tcp/127.0.0.1/48293
         else
-            archdroid-media-player play "$FILE"
+            kimsystem-media-player play "$FILE"
         fi
         ;;
 
@@ -83,7 +83,7 @@ s.close()
         python3 -c '
 import subprocess, socket, time, numpy as np
 
-cmd = ["parec", "-d", "archdroid_sink.monitor", "--format=s16le", "--rate=48000", "--channels=2", "--latency-msec=25"]
+cmd = ["parec", "-d", "kimsystem_sink.monitor", "--format=s16le", "--rate=48000", "--channels=2", "--latency-msec=25"]
 try:
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, bufsize=0)
 except Exception as e:
@@ -104,7 +104,7 @@ while True:
             if sock is None:
                 try:
                     sock = socket.create_connection(("127.0.0.1", 48293), timeout=2)
-                    sock.sendall(b"ARCHDROID_PCM rate=48000 channels=2\n")
+                    sock.sendall(b"KIMSYSTEM_PCM rate=48000 channels=2\n")
                 except Exception:
                     sock = None
             if sock:
@@ -129,8 +129,8 @@ while True:
         cat > /root/.config/pulse/default.pa << 'EOF'
 .nofail
 load-module module-native-protocol-unix auth-anonymous=1
-load-module module-null-sink sink_name=archdroid_sink sink_properties=device.description="ArchDroid_Audio_Sink" rate=48000 channels=2
-set-default-sink archdroid_sink
+load-module module-null-sink sink_name=kimsystem_sink sink_properties=device.description="KimSystem_Audio_Sink" rate=48000 channels=2
+set-default-sink kimsystem_sink
 EOF
         if command -v pulseaudio >/dev/null 2>&1; then
             pulseaudio --kill >/dev/null 2>&1 || true
@@ -138,12 +138,12 @@ EOF
             pulseaudio --start --exit-idle-time=-1 >/dev/null 2>&1 || true
         fi
         pkill -f "pulse-bridge" 2>/dev/null || true
-        nohup archdroid-audio pulse-bridge >/dev/null 2>&1 &
-        echo "✓ PulseAudio null-sink configured & bridged to ArchDroid AudioTrack (127.0.0.1:48293)"
+        nohup kimsystem-audio pulse-bridge >/dev/null 2>&1 &
+        echo "✓ PulseAudio null-sink configured & bridged to KimSystem AudioTrack (127.0.0.1:48293)"
         ;;
 
     *)
-        echo "Usage: archdroid-audio <command>"
+        echo "Usage: kimsystem-audio <command>"
         echo "Commands:"
         echo "  status              Check HTTP media bridge (:48292) & PCM AudioTrack (:48293)"
         echo "  test                Play a synthesized stereo harmonic chime via PCM AudioTrack"

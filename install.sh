@@ -1,8 +1,8 @@
 #!/bin/bash
 # ==============================================================================
-# ArchDroid Player & Audio Subsystem Installer
+# KimSystem Player & Audio Subsystem Installer
 # Supports standalone local installation or 1-line curl pipe:
-#   curl -fsSL https://raw.githubusercontent.com/<user>/archdroid-player/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/<user>/kimsystem-player/main/install.sh | bash
 # ==============================================================================
 
 set -e
@@ -15,12 +15,12 @@ BOLD='\033[1m'
 NC='\033[0m'
 
 echo -e "${BLUE}${BOLD}============================================================${NC}"
-echo -e "${BLUE}${BOLD}         ARCHDROID AUDIO & YOUTUBE PLAYER INSTALLER         ${NC}"
+echo -e "${BLUE}${BOLD}         KIMSYSTEM AUDIO & YOUTUBE PLAYER INSTALLER         ${NC}"
 echo -e "${BLUE}${BOLD}============================================================${NC}"
 echo ""
 
 # 1. Resolve source directory (whether piped from curl or run locally)
-REPO_RAW_URL="https://raw.githubusercontent.com/eliakimrosil/archdroid-player/main"
+REPO_RAW_URL="https://raw.githubusercontent.com/eliakimrosil/kimsystem-player/main"
 TARGET_DIR="/usr/local/bin"
 BIN_DIR=""
 
@@ -30,11 +30,11 @@ if [ -d "$SCRIPT_DIR/bin" ] && [ -f "$SCRIPT_DIR/bin/play-yt" ]; then
     echo -e "${GREEN}✓ Found local repository source at: $SCRIPT_DIR${NC}"
 else
     echo -e "${YELLOW}Piped installation detected. Fetching latest tools from GitHub...${NC}"
-    TMP_DIR="$(mktemp -d /tmp/archdroid-player-install-XXXXXX)"
+    TMP_DIR="$(mktemp -d /tmp/kimsystem-player-install-XXXXXX)"
     trap 'rm -rf "$TMP_DIR"' EXIT
     mkdir -p "$TMP_DIR/bin"
     
-    TOOLS=("play-yt" "archdroid-media-player" "archdroid-audio" "archdroid-volume" "archdroid-tts")
+    TOOLS=("play-yt" "kimsystem-media-player" "kimsystem-audio" "kimsystem-volume" "kimsystem-tts")
     for tool in "${TOOLS[@]}"; do
         echo -n "  Fetching $tool... "
         curl -fsSL "$REPO_RAW_URL/bin/$tool" -o "$TMP_DIR/bin/$tool" || {
@@ -85,7 +85,7 @@ echo ""
 echo -e "${BLUE}[2/4] Installing CLI tools to $TARGET_DIR...${NC}"
 mkdir -p "$TARGET_DIR" "/usr/bin"
 
-TOOLS=("play-yt" "archdroid-media-player" "archdroid-audio" "archdroid-volume" "archdroid-tts")
+TOOLS=("play-yt" "kimsystem-media-player" "kimsystem-audio" "kimsystem-volume" "kimsystem-tts")
 for tool in "${TOOLS[@]}"; do
     cp -f "$BIN_DIR/$tool" "$TARGET_DIR/$tool"
     chmod +x "$TARGET_DIR/$tool"
@@ -106,15 +106,15 @@ msg-level=all=warn
 EOF
 echo -e "${GREEN}✓ Configured ~/.config/mpv/mpv.conf${NC}"
 
-# 5. Verify ArchDroid Host Bridge & Initialize PulseAudio
+# 5. Verify KimSystem Host Bridge & Initialize PulseAudio
 echo ""
-echo -e "${BLUE}[4/4] Verifying ArchDroid Host Bridge & Audio Sinks...${NC}"
+echo -e "${BLUE}[4/4] Verifying KimSystem Host Bridge & Audio Sinks...${NC}"
 
 API_STATUS=$(curl -s --connect-timeout 2 "http://127.0.0.1:48292/api/status" 2>/dev/null || true)
 if echo "$API_STATUS" | grep -q '"status":"online"'; then
-    echo -e "  ${GREEN}✓${NC} ArchDroid Host API (127.0.0.1:48292) is ONLINE"
+    echo -e "  ${GREEN}✓${NC} KimSystem Host API (127.0.0.1:48292) is ONLINE"
 else
-    echo -e "  ${YELLOW}!${NC} ArchDroid Host API (127.0.0.1:48292) not detected (is ArchDroid running?)"
+    echo -e "  ${YELLOW}!${NC} KimSystem Host API (127.0.0.1:48292) not detected (is KimSystem running?)"
 fi
 
 if (exec 3<>/dev/tcp/127.0.0.1/48293) 2>/dev/null; then
@@ -125,18 +125,18 @@ else
 fi
 
 # Set default volume to 70% if bridge is online
-if command -v archdroid-volume >/dev/null 2>&1; then
-    archdroid-volume music 70 >/dev/null 2>&1 || true
+if command -v kimsystem-volume >/dev/null 2>&1; then
+    kimsystem-volume music 70 >/dev/null 2>&1 || true
 fi
 
 # Initialize PulseAudio bridge
-if command -v archdroid-audio >/dev/null 2>&1; then
-    archdroid-audio setup-pulse >/dev/null 2>&1 || true
+if command -v kimsystem-audio >/dev/null 2>&1; then
+    kimsystem-audio setup-pulse >/dev/null 2>&1 || true
     echo -e "  ${GREEN}✓${NC} PulseAudio bridge configured"
 fi
 
-if command -v archdroid-toast >/dev/null 2>&1; then
-    archdroid-toast "ArchDroid Player & Audio Suite Installed!" 2>/dev/null || true
+if command -v kimsystem-toast >/dev/null 2>&1; then
+    kimsystem-toast "KimSystem Player & Audio Suite Installed!" 2>/dev/null || true
 fi
 
 echo ""
@@ -146,7 +146,7 @@ echo -e "${GREEN}${BOLD}========================================================
 echo ""
 echo "Try running:"
 echo "  play-yt \"calvin harris outside\"       # Stream music from YouTube"
-echo "  archdroid-media-player status         # Check media player status"
-echo "  archdroid-volume music 80             # Adjust Android media volume"
-echo "  archdroid-tts \"Audio is ready!\"       # Test Android Text-To-Speech"
+echo "  kimsystem-media-player status         # Check media player status"
+echo "  kimsystem-volume music 80             # Adjust Android media volume"
+echo "  kimsystem-tts \"Audio is ready!\"       # Test Android Text-To-Speech"
 echo ""

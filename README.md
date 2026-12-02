@@ -1,8 +1,8 @@
-# 🎵 ArchDroid Player & Audio Subsystem
+# 🎵 KimSystem Player & Audio Subsystem
 
-> Complete hardware-accelerated audio suite and YouTube music streamer for **ArchDroid** (Arch Linux on Android via PRoot).
+> Complete hardware-accelerated audio suite and YouTube music streamer for **KimSystem** (Arch Linux on Android via PRoot).
 
-[![Platform](https://img.shields.io/badge/Platform-ArchDroid%20%7C%20Android%20PRoot-orange.svg)](#)
+[![Platform](https://img.shields.io/badge/Platform-KimSystem%20%7C%20Android%20PRoot-orange.svg)](#)
 [![Audio](https://img.shields.io/badge/Audio-48kHz%20Stereo%20AudioTrack-blue.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -12,7 +12,7 @@
 
 Running Linux in Android containers (PRoot/Termux) normally suffers from a lack of raw `/dev/snd` ALSA devices due to Android kernel SELinux restrictions. 
 
-**ArchDroid Player** bridges Linux userspace tools directly to Android's native audio hardware across two high-performance tiers:
+**KimSystem Player** bridges Linux userspace tools directly to Android's native audio hardware across two high-performance tiers:
 1. **Tier 1 (HTTP Bridge on `127.0.0.1:48292`)**: Direct Android `MediaPlayer`, native `TextToSpeech`, and system stream volume controls.
 2. **Tier 2 (Real-Time PCM Sink on `127.0.0.1:48293`)**: Ultra-low-latency 48kHz 16-bit stereo `AudioTrack` sink with automated PulseAudio pipe-sink bridging.
 
@@ -22,17 +22,17 @@ Includes **`play-yt`**, a lightweight CLI player that searches YouTube, resolves
 
 ## 🚀 One-Line Installation (For Other Devices)
 
-On any new ArchDroid installation or other device, run:
+On any new KimSystem installation or other device, run:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/eliakimrosil/archdroid-player/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/eliakimrosil/kimsystem-player/main/install.sh | bash
 ```
 
 Or clone and install locally:
 
 ```bash
-git clone https://github.com/eliakimrosil/archdroid-player.git ~/Projects/archdroid-player
-cd ~/Projects/archdroid-player
+git clone https://github.com/eliakimrosil/kimsystem-player.git ~/Projects/kimsystem-player
+cd ~/Projects/kimsystem-player
 ./install.sh
 ```
 
@@ -52,49 +52,49 @@ play-yt "daft punk get lucky"
 play-yt "https://www.youtube.com/watch?v=kXYiU_JCYtU"
 ```
 
-### 2. Hardware Media Player (`archdroid-media-player`)
+### 2. Hardware Media Player (`kimsystem-media-player`)
 Hardware-accelerated playback for local files and remote HTTP/HTTPS streams:
 
 ```bash
 # Play local audio or remote URL
-archdroid-media-player play /sdcard/Download/song.mp3
-archdroid-media-player play "https://example.com/stream.mp3"
+kimsystem-media-player play /sdcard/Download/song.mp3
+kimsystem-media-player play "https://example.com/stream.mp3"
 
 # Playback controls
-archdroid-media-player pause
-archdroid-media-player resume
-archdroid-media-player stop
-archdroid-media-player seek 45       # Seek to 45 seconds
-archdroid-media-player volume 80     # Set player volume (0-100)
-archdroid-media-player status        # Get live playback JSON
+kimsystem-media-player pause
+kimsystem-media-player resume
+kimsystem-media-player stop
+kimsystem-media-player seek 45       # Seek to 45 seconds
+kimsystem-media-player volume 80     # Set player volume (0-100)
+kimsystem-media-player status        # Get live playback JSON
 ```
 
-### 3. Android System Volume (`archdroid-volume`)
+### 3. Android System Volume (`kimsystem-volume`)
 Inspect and adjust real Android OS volume streams:
 
 ```bash
-archdroid-volume                    # View all volume levels
-archdroid-volume music 80           # Set media/music volume to 80%
-archdroid-volume notification 50    # Set notification volume
-archdroid-volume alarm 100          # Set alarm volume
+kimsystem-volume                    # View all volume levels
+kimsystem-volume music 80           # Set media/music volume to 80%
+kimsystem-volume notification 50    # Set notification volume
+kimsystem-volume alarm 100          # Set alarm volume
 ```
 
-### 4. Text-To-Speech Synthesizer (`archdroid-tts`)
+### 4. Text-To-Speech Synthesizer (`kimsystem-tts`)
 Speak text through Android's TextToSpeech engine:
 
 ```bash
-archdroid-tts "System update completed."
-echo "Temperature warning" | archdroid-tts -p 1.1 -r 0.95
+kimsystem-tts "System update completed."
+echo "Temperature warning" | kimsystem-tts -p 1.1 -r 0.95
 ```
 
-### 5. Real-Time PCM & PulseAudio Bridge (`archdroid-audio`)
+### 5. Real-Time PCM & PulseAudio Bridge (`kimsystem-audio`)
 Real-time 48kHz 16-bit stereo PCM AudioTrack sink:
 
 ```bash
-archdroid-audio status              # Check bridge and PCM sink status
-archdroid-audio test                # Play test harmonic chime
-archdroid-audio play song.wav       # Stream audio file in real time via ffmpeg
-archdroid-audio setup-pulse         # Bridge PulseAudio to the native PCM sink
+kimsystem-audio status              # Check bridge and PCM sink status
+kimsystem-audio test                # Play test harmonic chime
+kimsystem-audio play song.wav       # Stream audio file in real time via ffmpeg
+kimsystem-audio setup-pulse         # Bridge PulseAudio to the native PCM sink
 ```
 
 ---
@@ -103,7 +103,7 @@ archdroid-audio setup-pulse         # Bridge PulseAudio to the native PCM sink
 
 ```mermaid
 flowchart TD
-    subgraph ArchDroidLinux ["Arch Linux (PRoot)"]
+    subgraph KimSystemLinux ["Arch Linux (PRoot)"]
         CLI["play-yt / mpv / paplay"]
         PULSE["PulseAudio Server"]
         CLI -->|Streams audio| PULSE
@@ -112,8 +112,8 @@ flowchart TD
     end
 
     subgraph AndroidHost ["Android OS Host"]
-        API_SERVER["ArchDroidApiServer"]
-        PCM_SERVER["ArchDroidAudioServer"]
+        API_SERVER["KimSystemApiServer"]
+        PCM_SERVER["KimSystemAudioServer"]
         AUDIO_TRACK["Android AudioTrack (48kHz Stereo)"]
         MEDIA_PLAYER["Android MediaPlayer"]
         TTS["Android TextToSpeech"]
@@ -137,10 +137,10 @@ flowchart TD
 | File | Description |
 | :--- | :--- |
 | [`bin/play-yt`](bin/play-yt) | YouTube streamer with query search and notification integration |
-| [`bin/archdroid-media-player`](bin/archdroid-media-player) | Hardware-accelerated MediaPlayer controller |
-| [`bin/archdroid-audio`](bin/archdroid-audio) | Low-latency PCM sink client & PulseAudio setup |
-| [`bin/archdroid-volume`](bin/archdroid-volume) | System stream volume adjuster |
-| [`bin/archdroid-tts`](bin/archdroid-tts) | Native Android TTS synthesis client |
+| [`bin/kimsystem-media-player`](bin/kimsystem-media-player) | Hardware-accelerated MediaPlayer controller |
+| [`bin/kimsystem-audio`](bin/kimsystem-audio) | Low-latency PCM sink client & PulseAudio setup |
+| [`bin/kimsystem-volume`](bin/kimsystem-volume) | System stream volume adjuster |
+| [`bin/kimsystem-tts`](bin/kimsystem-tts) | Native Android TTS synthesis client |
 | [`install.sh`](install.sh) | Self-contained one-line / local installer |
 | [`uninstall.sh`](uninstall.sh) | Clean uninstaller script |
 
@@ -152,7 +152,7 @@ The installer will automatically install all missing dependencies via `pacman`:
 - `yt-dlp`: For YouTube metadata and stream extraction.
 - `ffmpeg`: For real-time PCM audio encoding and transcode.
 - `pulseaudio`: For standard Linux audio server bridging.
-- `curl`: For communicating with the ArchDroid IPC bridge.
+- `curl`: For communicating with the KimSystem IPC bridge.
 
 ---
 
